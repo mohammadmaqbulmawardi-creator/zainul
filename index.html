@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <title>Pondok Pesantren Zainul Uyun Assalam</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a5f1a, #2d7d2d, #4a9d4a);
+            color: white;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(26, 95, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo svg {
+            height: 50px;
+            width: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        @media (max-width: 768px) {
+            .logo svg {
+                height: 40px;
+            }
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #FFD700;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #FFD700;
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section - Slider */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-1 {
+            background: linear-gradient(rgba(26, 95, 26, 0.7), rgba(45, 125, 45, 0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23228B22" width="1200" height="800"/><circle cx="200" cy="200" r="150" fill="%23FFD700" opacity="0.3"/><circle cx="1000" cy="600" r="120" fill="%23FFD700" opacity="0.2"/><rect x="400" y="300" width="400" height="200" rx="20" fill="%231a5f1a" opacity="0.4"/></svg>');
+        }
+
+        .slide-2 {
+            background: linear-gradient(rgba(26, 95, 26, 0.7), rgba(45, 125, 45, 0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23006400" width="1200" height="800"/><polygon points="300,150 500,150 400,300" fill="%23FFD700" opacity="0.3"/><rect x="100" y="500" width="300" height="200" rx="10" fill="%23FFD700" opacity="0.2"/><circle cx="900" cy="150" r="80" fill="%23228B22" opacity="0.4"/></svg>');
+        }
+
+        .slide-3 {
+            background: linear-gradient(rgba(26, 95, 26, 0.7), rgba(45, 125, 45, 0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%232E8B57" width="1200" height="800"/><rect x="200" y="100" width="800" height="300" rx="50" fill="%23FFD700" opacity="0.3"/><circle cx="600" cy="600" r="100" fill="%231a5f1a" opacity="0.4"/></svg>');
+        }
+
+        .slide-4 {
+            background: linear-gradient(rgba(26, 95, 26, 0.7), rgba(45, 125, 45, 0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23556B2F" width="1200" height="800"/><rect x="50" y="50" width="200" height="400" rx="15" fill="%23FFD700" opacity="0.3"/><rect x="950" y="350" width="200" height="400" rx="15" fill="%23FFD700" opacity="0.2"/><ellipse cx="600" cy="400" rx="300" ry="150" fill="%232E8B57" opacity="0.4"/></svg>');
+        }
+
+        .slide-content {
+            max-width: 1000px;
+            padding: 0 2rem;
+            z-index: 2;
+            position: relative;
+        }
+
+        .slide h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: slideInUp 1s ease-out;
+        }
+
+        .slide p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        .slide .cta-buttons {
+            animation: slideInUp 1s ease-out 0.6s both;
+        }
+
+        /* Navigation Dots */
+        .slider-nav {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 3;
+        }
+
+        .nav-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .nav-dot.active {
+            background: #FFD700;
+            border-color: #FFD700;
+            transform: scale(1.2);
+        }
+
+        /* Navigation Arrows */
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            transition: all 0.3s ease;
+            z-index: 3;
+            backdrop-filter: blur(10px);
+        }
+
+        .slider-arrow:hover {
+            background: rgba(255, 215, 0, 0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-arrow.prev {
+            left: 30px;
+        }
+
+        .slider-arrow.next {
+            right: 30px;
+        }
+
+        /* Slide Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #2d7d2d;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #1a5f1a;
+            margin-bottom: 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1a5f1a, #2d7d2d, #FFD700);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1a5f1a;
+        }
+
+        /* Programs Section */
+        .programs {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .program-card {
+            background: linear-gradient(135deg, #1a5f1a, #2d7d2d);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .program-card:hover::before {
+            transform: scale(1.5);
+        }
+
+        .program-card:hover {
+            transform: scale(1.05);
+        }
+
+        .program-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .program-card p {
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .program-card ul {
+            list-style: none;
+            position: relative;
+            z-index: 2;
+        }
+
+        .program-card li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .program-card li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        /* Statistics */
+        .stats {
+            background: linear-gradient(135deg, #1a5f1a, #2d7d2d);
+            color: white;
+            padding: 4rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: #FFD700;
+        }
+
+        .stat-item p {
+            font-size: 1.2rem;
+        }
+
+        /* Gallery */
+        .gallery {
+            padding: 5rem 0;
+            background: #f8f9fa;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            height: 200px;
+            background: linear-gradient(45deg, #FFD700, #2d7d2d);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Contact */
+        .contact {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #1a5f1a, #2d7d2d);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .contact-form {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #1a5f1a;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2d7d2d;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a5f1a;
+            color: white;
+            padding: 3rem 0 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #FFD700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #FFD700;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Admin Panel Styles */
+        .admin-toggle {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: #1a5f1a;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            z-index: 1001;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(26, 95, 26, 0.3);
+        }
+
+        .admin-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            z-index: 1002;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .admin-panel.open {
+            right: 0;
+        }
+
+        .admin-header {
+            background: #1a5f1a;
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .admin-content {
+            padding: 1rem;
+        }
+
+        .admin-section {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .admin-section h3 {
+            color: #1a5f1a;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .form-admin {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-admin label {
+            font-weight: bold;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .form-admin input,
+        .form-admin textarea,
+        .form-admin select {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .form-admin button {
+            background: #1a5f1a;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .form-admin button:hover {
+            background: #2d7d2d;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            max-height: 150px;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .news-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+        }
+
+        .news-item {
+            background: #f8f9fa;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .news-item h4 {
+            margin: 0 0 5px 0;
+            color: #1a5f1a;
+            font-size: 14px;
+        }
+
+        .news-item p {
+            margin: 0;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .news-date {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* News Section */
+        .news {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #FFD700, #2d7d2d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-card h3 {
+            color: #1a5f1a;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .news-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .news-meta {
+            font-size: 0.9rem;
+            color: #999;
+        }
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .slide h1 {
+                font-size: 2.2rem;
+            }
+
+            .slide p {
+                font-size: 1.1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .slider-arrow {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+
+            .slider-arrow.prev {
+                left: 15px;
+            }
+
+            .slider-arrow.next {
+                right: 15px;
+            }
+
+            .nav-dot {
+                width: 12px;
+                height: 12px;
+            }
+
+            .slide-content {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Toggle Button -->
+    <button class="admin-toggle" onclick="toggleAdminPanel()">⚙️ Admin</button>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2>Panel Admin</h2>
+            <button class="admin-close" onclick="toggleAdminPanel()">×</button>
+        </div>
+        
+        <div class="admin-content">
+            <!-- Slider Management -->
+            <div class="admin-section">
+                <h3>📸 Kelola Slider</h3>
+                <div class="form-admin">
+                    <select id="slideSelect">
+                        <option value="1">Slide 1</option>
+                        <option value="2">Slide 2</option>
+                        <option value="3">Slide 3</option>
+                        <option value="4">Slide 4</option>
+                    </select>
+                    
+                    <label>Judul Slide:</label>
+                    <input type="text" id="slideTitle" placeholder="Masukkan judul slide">
+                    
+                    <label>Deskripsi:</label>
+                    <textarea id="slideDesc" rows="3" placeholder="Masukkan deskripsi slide"></textarea>
+                    
+                    <label>Upload Gambar Background:</label>
+                    <input type="file" id="slideImage" accept="image/*" onchange="previewSlideImage()">
+                    <img id="slidePreview" class="image-preview" alt="Preview">
+                    
+                    <button onclick="updateSlide()">Update Slide</button>
+                </div>
+            </div>
+
+            <!-- News Management -->
+            <div class="admin-section">
+                <h3>📰 Kelola Berita</h3>
+                <div class="form-admin">
+                    <label>Judul Berita:</label>
+                    <input type="text" id="newsTitle" placeholder="Masukkan judul berita">
+                    
+                    <label>Konten Berita:</label>
+                    <textarea id="newsContent" rows="4" placeholder="Tulis konten berita di sini"></textarea>
+                    
+                    <label>Upload Gambar:</label>
+                    <input type="file" id="newsImage" accept="image/*" onchange="previewNewsImage()">
+                    <img id="newsPreview" class="image-preview" alt="Preview">
+                    
+                    <button onclick="addNews()">Tambah Berita</button>
+                </div>
+                
+                <h4>Berita Terbaru:</h4>
+                <div class="news-list" id="newsList">
+                    <!-- News items will be displayed here -->
+                </div>
+            </div>
+
+            <!-- Gallery Management -->
+            <div class="admin-section">
+                <h3>🖼️ Kelola Galeri</h3>
+                <div class="form-admin">
+                    <label>Nama Kegiatan:</label>
+                    <input type="text" id="galleryTitle" placeholder="Nama kegiatan/fasilitas">
+                    
+                    <label>Upload Gambar:</label>
+                    <input type="file" id="galleryImage" accept="image/*" onchange="previewGalleryImage()">
+                    <img id="galleryPreview" class="image-preview" alt="Preview">
+                    
+                    <button onclick="addGalleryItem()">Tambah ke Galeri</button>
+                </div>
+            </div>
+
+            <!-- Statistics Management -->
+            <div class="admin-section">
+                <h3>📊 Update Statistik</h3>
+                <div class="form-admin">
+                    <label>Jumlah Santri:</label>
+                    <input type="number" id="statSantri" placeholder="850">
+                    
+                    <label>Tahun Pengalaman:</label>
+                    <input type="number" id="statTahun" placeholder="25">
+                    
+                    <label>Tingkat Kelulusan (%):</label>
+                    <input type="number" id="statKelulusan" placeholder="95">
+                    
+                    <label>Jumlah Tenaga Pengajar:</label>
+                    <input type="number" id="statGuru" placeholder="50">
+                    
+                    <button onclick="updateStats()">Update Statistik</button>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="admin-section">
+                <h3>📞 Update Kontak</h3>
+                <div class="form-admin">
+                    <label>Alamat:</label>
+                    <textarea id="contactAddress" rows="3" placeholder="Alamat lengkap pesantren"></textarea>
+                    
+                    <label>Telepon:</label>
+                    <input type="text" id="contactPhone" placeholder="(0341) 567-8900">
+                    
+                    <label>WhatsApp:</label>
+                    <input type="text" id="contactWA" placeholder="+62 812-3456-7890">
+                    
+                    <label>Email:</label>
+                    <input type="email" id="contactEmail" placeholder="info@zainuluyunassalam.ac.id">
+                    
+                    <button onclick="updateContact()">Update Kontak</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <div class="logo">
+                <svg width="200" height="60" viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Yellow Mosque/Tower -->
+                    <rect x="10" y="30" width="25" height="60" fill="#FFD700"/>
+                    <rect x="5" y="25" width="35" height="8" fill="#FFD700"/>
+                    <rect x="15" y="15" width="15" height="15" fill="#FFD700"/>
+                    <!-- Crescent Moon on top -->
+                    <path d="M22 5 Q18 8 18 12 Q18 8 22 5 Q26 8 26 12 Q26 8 22 5" fill="#FFD700"/>
+                    <!-- Green Arc Base -->
+                    <path d="M5 85 Q22.5 70 40 85 L40 90 L5 90 Z" fill="#1a5f1a"/>
+                    
+                    <!-- Text -->
+                    <text x="50" y="25" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a5f1a">PONDOK PESANTREN</text>
+                    <text x="50" y="45" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1a5f1a">ZAINUL</text>
+                    <text x="50" y="65" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1a5f1a">UYUN</text>
+                    <text x="50" y="85" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1a5f1a">ASSALAM</text>
+                </svg>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#tentang">Tentang</a></li>
+                    <li><a href="#program">Program</a></li>
+                    <li><a href="#berita">Berita</a></li>
+                    <li><a href="#galeri">Galeri</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section - Slider -->
+    <section class="hero" id="home">
+        <div class="slider-container">
+            <!-- Slide 1 -->
+            <div class="slide slide-1 active">
+                <div class="slide-content">
+                    <h1>Selamat Datang di Pondok Pesantren Zainul Uyun Assalam</h1>
+                    <p>Menggabungkan tradisi islami dengan pendidikan modern untuk membentuk generasi yang berakhlak mulia dan berwawasan luas</p>
+                    <div class="cta-buttons">
+                        <a href="#program" class="btn btn-primary">Lihat Program</a>
+                        <a href="#kontak" class="btn btn-secondary">Daftar Sekarang</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide slide-2">
+                <div class="slide-content">
+                    <h1>Pendidikan Berkualitas dengan Nilai Islami</h1>
+                    <p>Memadukan kurikulum nasional dengan pendidikan agama yang mendalam, menciptakan santri yang unggul dalam IPTEK dan IMTAQ</p>
+                    <div class="cta-buttons">
+                        <a href="#tentang" class="btn btn-primary">Keunggulan Kami</a>
+                        <a href="#kontak" class="btn btn-secondary">Hubungi Kami</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide slide-3">
+                <div class="slide-content">
+                    <h1>Fasilitas Modern untuk Pembelajaran Optimal</h1>
+                    <p>Dilengkapi dengan sarana dan prasarana terkini yang mendukung proses pembelajaran dan pembentukan karakter santri</p>
+                    <div class="cta-buttons">
+                        <a href="#galeri" class="btn btn-primary">Lihat Fasilitas</a>
+                        <a href="#program" class="btn btn-secondary">Program Kami</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide slide-4">
+                <div class="slide-content">
+                    <h1>Membangun Generasi Qur'ani yang Berprestasi</h1>
+                    <p>Program tahfidz Al-Quran dan pengembangan bakat yang menghasilkan santri hafidz dengan prestasi akademik gemilang</p>
+                    <div class="cta-buttons">
+                        <a href="#program" class="btn btn-primary">Program Tahfidz</a>
+                        <a href="#kontak" class="btn btn-secondary">Konsultasi</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Arrows -->
+        <button class="slider-arrow prev" onclick="changeSlide(-1)">❮</button>
+        <button class="slider-arrow next" onclick="changeSlide(1)">❯</button>
+
+        <!-- Navigation Dots -->
+        <div class="slider-nav">
+            <div class="nav-dot active" onclick="currentSlide(1)"></div>
+            <div class="nav-dot" onclick="currentSlide(2)"></div>
+            <div class="nav-dot" onclick="currentSlide(3)"></div>
+            <div class="nav-dot" onclick="currentSlide(4)"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="tentang">
+        <div class="container">
+            <div class="section-title">
+                <h2>Keunggulan Kami</h2>
+                <p>Mengapa memilih Pondok Pesantren Zainul Uyun Assalam sebagai tempat menuntut ilmu</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📚</div>
+                    <h3>Kurikulum Terintegrasi</h3>
+                    <p>Perpaduan sempurna antara ilmu agama dan pengetahuan umum dengan standar nasional dan internasional</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">👨‍🏫</div>
+                    <h3>Tenaga Pengajar Berkualitas</h3>
+                    <p>Diajar oleh para ustadz dan guru yang berpengalaman serta memiliki kompetensi di bidangnya</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🏢</div>
+                    <h3>Fasilitas Modern</h3>
+                    <p>Dilengkapi dengan fasilitas pembelajaran yang modern dan mendukung pengembangan bakat santri</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🌟</div>
+                    <h3>Pembinaan Karakter</h3>
+                    <p>Fokus pada pembentukan akhlak mulia dan kepribadian yang islami dalam kehidupan sehari-hari</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Wawasan Global</h3>
+                    <p>Mempersiapkan santri untuk menghadapi tantangan global dengan tetap berpegang pada nilai-nilai islam</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Lingkungan Kondusif</h3>
+                    <p>Suasana belajar yang nyaman dan mendukung dengan komunitas santri yang solid dan saling mendukung</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs" id="program">
+        <div class="container">
+            <div class="section-title">
+                <h2>Program Pendidikan</h2>
+                <p>Berbagai program pendidikan yang disesuaikan dengan kebutuhan dan usia santri</p>
+            </div>
+            <div class="programs-grid">
+                <div class="program-card fade-in">
+                    <h3>Tingkat Ibtidaiyah</h3>
+                    <p>Program pendidikan dasar yang mengintegrasikan pelajaran agama dan umum untuk anak usia 7-12 tahun</p>
+                    <ul>
+                        <li>Tahfidz Al-Quran</li>
+                        <li>Bahasa Arab & Inggris</li>
+                        <li>Matematika & Sains</li>
+                        <li>Pendidikan Karakter</li>
+                        <li>Olahraga & Seni</li>
+                    </ul>
+                </div>
+                <div class="program-card fade-in">
+                    <h3>Tingkat Tsanawiyah</h3>
+                    <p>Program pendidikan menengah pertama dengan pendalaman ilmu agama dan persiapan akademik</p>
+                    <ul>
+                        <li>Kitab Kuning Klasik</li>
+                        <li>Bahasa Arab & Inggris</li>
+                        <li>Matematika & IPA Terpadu</li>
+                        <li>Teknologi Informasi</li>
+                        <li>Kepemimpinan & Organisasi</li>
+                    </ul>
+                </div>
+                <div class="program-card fade-in">
+                    <h3>Tingkat Aliyah</h3>
+                    <p>Program pendidikan menengah atas dengan spesialisasi dan persiapan perguruan tinggi</p>
+                    <ul>
+                        <li>Program IPA & IPS</li>
+                        <li>Program Keagamaan</li>
+                        <li>Persiapan SBMPTN</li>
+                        <li>Bahasa Asing (Arab, Inggris)</li>
+                        <li>Kewirausahaan</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item fade-in">
+                    <h3>850+</h3>
+                    <p>Santri Aktif</p>
+                </div>
+                <div class="stat-item fade-in">
+                    <h3>25+</h3>
+                    <p>Tahun Pengalaman</p>
+                </div>
+                <div class="stat-item fade-in">
+                    <h3>95%</h3>
+                    <p>Tingkat Kelulusan</p>
+                </div>
+                <div class="stat-item fade-in">
+                    <h3>50+</h3>
+                    <p>Tenaga Pengajar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news" id="berita">
+        <div class="container">
+            <div class="section-title">
+                <h2>Berita & Kegiatan</h2>
+                <p>Informasi terbaru dari Pondok Pesantren Zainul Uyun Assalam</p>
+            </div>
+            <div class="news-grid" id="newsGrid">
+                <!-- Default news items -->
+                <div class="news-card fade-in">
+                    <div class="news-image">Kegiatan Tahfidz</div>
+                    <div class="news-content">
+                        <h3>Program Tahfidz Mencapai Target</h3>
+                        <p>Alhamdulillah, 50 santri berhasil menyelesaikan hafalan 30 juz Al-Quran dalam program tahfidz tahun ini.</p>
+                        <div class="news-meta">📅 25 Januari 2025</div>
+                    </div>
+                </div>
+                <div class="news-card fade-in">
+                    <div class="news-image">Prestasi Akademik</div>
+                    <div class="news-content">
+                        <h3>Juara Olimpiade Matematika</h3>
+                        <p>Tim olimpiade matematika pesantren meraih juara 1 tingkat kabupaten dan lolos ke tingkat provinsi.</p>
+                        <div class="news-meta">📅 20 Januari 2025</div>
+                    </div>
+                </div>
+                <div class="news-card fade-in">
+                    <div class="news-image">Fasilitas Baru</div>
+                    <div class="news-content">
+                        <h3>Pembukaan Laboratorium Komputer</h3>
+                        <p>Pesantren meresmikan laboratorium komputer baru dengan 40 unit PC untuk mendukung pembelajaran digital.</p>
+                        <div class="news-meta">📅 15 Januari 2025</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery" id="galeri">
+        <div class="container">
+            <div class="section-title">
+                <h2>Galeri Kegiatan</h2>
+                <p>Dokumentasi kegiatan dan fasilitas di Pondok Pesantren Zainul Uyun Assalam</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in">Masjid Utama</div>
+                <div class="gallery-item fade-in">Ruang Kelas Modern</div>
+                <div class="gallery-item fade-in">Perpustakaan</div>
+                <div class="gallery-item fade-in">Asrama Santri</div>
+                <div class="gallery-item fade-in">Laboratorium</div>
+                <div class="gallery-item fade-in">Lapangan Olahraga</div>
+                <div class="gallery-item fade-in">Kegiatan Tahfidz</div>
+                <div class="gallery-item fade-in">Kajian Kitab</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="kontak">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hubungi Kami</h2>
+                <p>Tertarik bergabung atau ingin informasi lebih lanjut? Silakan hubungi kami</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info fade-in">
+                    <h3>Informasi Kontak</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <strong>📍 Alamat:</strong><br>
+                        Jl. Pendidikan No. 123<br>
+                        Kota Santri, Jawa Timur 65411
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <strong>📞 Telepon:</strong><br>
+                        (0341) 567-8900
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <strong>📱 WhatsApp:</strong><br>
+                        +62 812-3456-7890
+                    </div>
+                    <div>
+                        <strong>✉️ Email:</strong><br>
+                        info@zainuluyunassalam.ac.id
+                    </div>
+                </div>
+                <div class="contact-form fade-in">
+                    <h3>Form Kontak</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap</label>
+                            <input type="text" id="nama" name="nama" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telepon">No. Telepon</label>
+                            <input type="tel" id="telepon" name="telepon" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pesan">Pesan</label>
+                            <textarea id="pesan" name="pesan" rows="5" placeholder="Tulis pesan Anda di sini..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Pondok Pesantren Zainul Uyun Assalam</h3>
+                    <p>Mendidik generasi yang berakhlak mulia dan berwawasan luas dengan landasan keislaman yang kuat.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Menu Utama</h3>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#tentang">Tentang Kami</a></li>
+                        <li><a href="#program">Program</a></li>
+                        <li><a href="#galeri">Galeri</a></li>
+                        <li><a href="#kontak">Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Program Pendidikan</h3>
+                    <ul>
+                        <li>Tingkat Ibtidaiyah</li>
+                        <li>Tingkat Tsanawiyah</li>
+                        <li>Tingkat Aliyah</li>
+                        <li>Program Tahfidz</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Ikuti Kami</h3>
+                    <ul>
+                        <li>Facebook</li>
+                        <li>Instagram</li>
+                        <li>YouTube</li>
+                        <li>WhatsApp</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #2d7d2d; padding-top: 1rem; margin-top: 2rem;">
+                <p>&copy; 2025 Pondok Pesantren Zainul Uyun Assalam. Semua hak dilindungi undang-undang.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Admin Panel Functions
+        let adminData = {
+            slides: [
+                {
+                    title: "Selamat Datang di Pondok Pesantren Zainul Uyun Assalam",
+                    description: "Menggabungkan tradisi islami dengan pendidikan modern untuk membentuk generasi yang berakhlak mulia dan berwawasan luas",
+                    image: null
+                },
+                {
+                    title: "Pendidikan Berkualitas dengan Nilai Islami",
+                    description: "Memadukan kurikulum nasional dengan pendidikan agama yang mendalam, menciptakan santri yang unggul dalam IPTEK dan IMTAQ",
+                    image: null
+                },
+                {
+                    title: "Fasilitas Modern untuk Pembelajaran Optimal",
+                    description: "Dilengkapi dengan sarana dan prasarana terkini yang mendukung proses pembelajaran dan pembentukan karakter santri",
+                    image: null
+                },
+                {
+                    title: "Membangun Generasi Qur'ani yang Berprestasi",
+                    description: "Program tahfidz Al-Quran dan pengembangan bakat yang menghasilkan santri hafidz dengan prestasi akademik gemilang",
+                    image: null
+                }
+            ],
+            news: [
+                {
+                    id: 1,
+                    title: "Program Tahfidz Mencapai Target",
+                    content: "Alhamdulillah, 50 santri berhasil menyelesaikan hafalan 30 juz Al-Quran dalam program tahfidz tahun ini.",
+                    image: null,
+                    date: "25 Januari 2025"
+                },
+                {
+                    id: 2,
+                    title: "Juara Olimpiade Matematika",
+                    content: "Tim olimpiade matematika pesantren meraih juara 1 tingkat kabupaten dan lolos ke tingkat provinsi.",
+                    image: null,
+                    date: "20 Januari 2025"
+                },
+                {
+                    id: 3,
+                    title: "Pembukaan Laboratorium Komputer",
+                    content: "Pesantren meresmikan laboratorium komputer baru dengan 40 unit PC untuk mendukung pembelajaran digital.",
+                    image: null,
+                    date: "15 Januari 2025"
+                }
+            ],
+            gallery: [],
+            stats: {
+                santri: 850,
+                tahun: 25,
+                kelulusan: 95,
+                guru: 50
+            },
+            contact: {
+                address: "Jl. Pendidikan No. 123\nKota Santri, Jawa Timur 65411",
+                phone: "(0341) 567-8900",
+                wa: "+62 812-3456-7890",
+                email: "info@zainuluyunassalam.ac.id"
+            }
+        };
+
+        function toggleAdminPanel() {
+            const panel = document.getElementById('adminPanel');
+            panel.classList.toggle('open');
+        }
+
+        // Slide Management
+        function previewSlideImage() {
+            const input = document.getElementById('slideImage');
+            const preview = document.getElementById('slidePreview');
+            
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function updateSlide() {
+            const slideIndex = parseInt(document.getElementById('slideSelect').value) - 1;
+            const title = document.getElementById('slideTitle').value;
+            const description = document.getElementById('slideDesc').value;
+            const imageFile = document.getElementById('slideImage').files[0];
+
+            if (title) adminData.slides[slideIndex].title = title;
+            if (description) adminData.slides[slideIndex].description = description;
+
+            if (imageFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    adminData.slides[slideIndex].image = e.target.result;
+                    updateSlideDisplay(slideIndex);
+                };
+                reader.readAsDataURL(imageFile);
+            } else {
+                updateSlideDisplay(slideIndex);
+            }
+
+            // Clear form
+            document.getElementById('slideTitle').value = '';
+            document.getElementById('slideDesc').value = '';
+            document.getElementById('slideImage').value = '';
+            document.getElementById('slidePreview').style.display = 'none';
+            
+            alert('Slide berhasil diupdate!');
+        }
+
+        function updateSlideDisplay(index) {
+            const slide = document.querySelectorAll('.slide')[index];
+            const slideData = adminData.slides[index];
+            
+            const slideContent = slide.querySelector('.slide-content');
+            slideContent.querySelector('h1').textContent = slideData.title;
+            slideContent.querySelector('p').textContent = slideData.description;
+            
+            if (slideData.image) {
+                slide.style.backgroundImage = `linear-gradient(rgba(26, 95, 26, 0.7), rgba(45, 125, 45, 0.7)), url('${slideData.image}')`;
+                slide.style.backgroundSize = 'cover';
+                slide.style.backgroundPosition = 'center';
+            }
+        }
+
+        // News Management
+        function previewNewsImage() {
+            const input = document.getElementById('newsImage');
+            const preview = document.getElementById('newsPreview');
+            
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function addNews() {
+            const title = document.getElementById('newsTitle').value;
+            const content = document.getElementById('newsContent').value;
+            const imageFile = document.getElementById('newsImage').files[0];
+
+            if (!title || !content) {
+                alert('Mohon isi judul dan konten berita!');
+                return;
+            }
+
+            const newsItem = {
+                id: Date.now(),
+                title: title,
+                content: content,
+                image: null,
+                date: new Date().toLocaleDateString('id-ID', { 
+                    day: 'numeric', 
+                    month: 'long', 
+                    year: 'numeric' 
+                })
+            };
+
+            if (imageFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    newsItem.image = e.target.result;
+                    adminData.news.unshift(newsItem);
+                    updateNewsDisplay();
+                    updateNewsList();
+                };
+                reader.readAsDataURL(imageFile);
+            } else {
+                adminData.news.unshift(newsItem);
+                updateNewsDisplay();
+                updateNewsList();
+            }
+
+            // Clear form
+            document.getElementById('newsTitle').value = '';
+            document.getElementById('newsContent').value = '';
+            document.getElementById('newsImage').value = '';
+            document.getElementById('newsPreview').style.display = 'none';
+            
+            alert('Berita berhasil ditambahkan!');
+        }
+
+        function updateNewsDisplay() {
+            const newsGrid = document.getElementById('newsGrid');
+            newsGrid.innerHTML = '';
+
+            adminData.news.forEach(news => {
+                const newsCard = document.createElement('div');
+                newsCard.className = 'news-card fade-in';
+                newsCard.innerHTML = `
+                    <div class="news-image" ${news.image ? `style="background-image: url('${news.image}'); background-size: cover; background-position: center;"` : ''}">
+                        ${!news.image ? news.title.split(' ')[0] + ' ' + news.title.split(' ')[1] : ''}
+                    </div>
+                    <div class="news-content">
+                        <h3>${news.title}</h3>
+                        <p>${news.content}</p>
+                        <div class="news-meta">📅 ${news.date}</div>
+                    </div>
+                `;
+                newsGrid.appendChild(newsCard);
+            });
+        }
+
+        function updateNewsList() {
+            const newsList = document.getElementById('newsList');
+            newsList.innerHTML = '';
+
+            adminData.news.forEach(news => {
+                const newsItem = document.createElement('div');
+                newsItem.className = 'news-item';
+                newsItem.innerHTML = `
+                    <button class="delete-btn" onclick="deleteNews(${news.id})">×</button>
+                    <h4>${news.title}</h4>
+                    <p>${news.content.substring(0, 50)}...</p>
+                    <div class="news-date">${news.date}</div>
+                `;
+                newsList.appendChild(newsItem);
+            });
+        }
+
+        function deleteNews(newsId) {
+            if (confirm('Yakin ingin menghapus berita ini?')) {
+                adminData.news = adminData.news.filter(news => news.id !== newsId);
+                updateNewsDisplay();
+                updateNewsList();
+                alert('Berita berhasil dihapus!');
+            }
+        }
+
+        // Gallery Management
+        function previewGalleryImage() {
+            const input = document.getElementById('galleryImage');
+            const preview = document.getElementById('galleryPreview');
+            
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function addGalleryItem() {
+            const title = document.getElementById('galleryTitle').value;
+            const imageFile = document.getElementById('galleryImage').files[0];
+
+            if (!title) {
+                alert('Mohon isi nama kegiatan!');
+                return;
+            }
+
+            const galleryItem = {
+                id: Date.now(),
+                title: title,
+                image: null
+            };
+
+            if (imageFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    galleryItem.image = e.target.result;
+                    adminData.gallery.push(galleryItem);
+                    updateGalleryDisplay();
+                };
+                reader.readAsDataURL(imageFile);
+            } else {
+                adminData.gallery.push(galleryItem);
+                updateGalleryDisplay();
+            }
+
+            // Clear form
+            document.getElementById('galleryTitle').value = '';
+            document.getElementById('galleryImage').value = '';
+            document.getElementById('galleryPreview').style.display = 'none';
+            
+            alert('Item berhasil ditambahkan ke galeri!');
+        }
+
+        function updateGalleryDisplay() {
+            const galleryGrid = document.querySelector('.gallery-grid');
+            
+            // Add new items to existing gallery
+            adminData.gallery.forEach(item => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item fade-in';
+                galleryItem.style.backgroundImage = item.image ? `url('${item.image}')` : '';
+                galleryItem.style.backgroundSize = 'cover';
+                galleryItem.style.backgroundPosition = 'center';
+                galleryItem.textContent = item.image ? '' : item.title;
+                galleryGrid.appendChild(galleryItem);
+            });
+        }
+
+        // Statistics Management
+        function updateStats() {
+            const santri = document.getElementById('statSantri').value;
+            const tahun = document.getElementById('statTahun').value;
+            const kelulusan = document.getElementById('statKelulusan').value;
+            const guru = document.getElementById('statGuru').value;
+
+            if (santri) adminData.stats.santri = santri;
+            if (tahun) adminData.stats.tahun = tahun;
+            if (kelulusan) adminData.stats.kelulusan = kelulusan;
+            if (guru) adminData.stats.guru = guru;
+
+            // Update display
+            const statItems = document.querySelectorAll('.stat-item h3');
+            statItems[0].textContent = adminData.stats.santri + '+';
+            statItems[1].textContent = adminData.stats.tahun + '+';
+            statItems[2].textContent = adminData.stats.kelulusan + '%';
+            statItems[3].textContent = adminData.stats.guru + '+';
+
+            // Clear form
+            document.getElementById('statSantri').value = '';
+            document.getElementById('statTahun').value = '';
+            document.getElementById('statKelulusan').value = '';
+            document.getElementById('statGuru').value = '';
+            
+            alert('Statistik berhasil diupdate!');
+        }
+
+        // Contact Management
+        function updateContact() {
+            const address = document.getElementById('contactAddress').value;
+            const phone = document.getElementById('contactPhone').value;
+            const wa = document.getElementById('contactWA').value;
+            const email = document.getElementById('contactEmail').value;
+
+            if (address) adminData.contact.address = address;
+            if (phone) adminData.contact.phone = phone;
+            if (wa) adminData.contact.wa = wa;
+            if (email) adminData.contact.email = email;
+
+            // Update display
+            const contactInfo = document.querySelector('.contact-info');
+            contactInfo.innerHTML = `
+                <h3>Informasi Kontak</h3>
+                <div style="margin-bottom: 1rem;">
+                    <strong>📍 Alamat:</strong><br>
+                    ${adminData.contact.address.replace(/\n/g, '<br>')}
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <strong>📞 Telepon:</strong><br>
+                    ${adminData.contact.phone}
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <strong>📱 WhatsApp:</strong><br>
+                    ${adminData.contact.wa}
+                </div>
+                <div>
+                    <strong>✉️ Email:</strong><br>
+                    ${adminData.contact.email}
+                </div>
+            `;
+
+            // Clear form
+            document.getElementById('contactAddress').value = '';
+            document.getElementById('contactPhone').value = '';
+            document.getElementById('contactWA').value = '';
+            document.getElementById('contactEmail').value = '';
+            
+            alert('Kontak berhasil diupdate!');
+        }
+
+        // Initialize admin panel
+        function initAdmin() {
+            updateNewsList();
+            
+            // Load slide data when slide is selected
+            document.getElementById('slideSelect').addEventListener('change', function() {
+                const slideIndex = parseInt(this.value) - 1;
+                const slideData = adminData.slides[slideIndex];
+                document.getElementById('slideTitle').value = slideData.title;
+                document.getElementById('slideDesc').value = slideData.description;
+            });
+        }
+
+        // Slider functionality
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.nav-dot');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            // Hide all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // Show current slide
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex += direction;
+            
+            if (currentSlideIndex >= totalSlides) {
+                currentSlideIndex = 0;
+            } else if (currentSlideIndex < 0) {
+                currentSlideIndex = totalSlides - 1;
+            }
+            
+            showSlide(currentSlideIndex);
+        }
+
+        function currentSlide(index) {
+            currentSlideIndex = index - 1;
+            showSlide(currentSlideIndex);
+        }
+
+        // Auto-play slider
+        function autoSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % totalSlides;
+            showSlide(currentSlideIndex);
+        }
+
+        // Start auto-play
+        let autoSlideInterval = setInterval(autoSlide, 5000);
+
+        // Pause auto-play on hover
+        const heroSection = document.querySelector('.hero');
+        heroSection.addEventListener('mouseenter', () => {
+            clearInterval(autoSlideInterval);
+        });
+
+        heroSection.addEventListener('mouseleave', () => {
+            autoSlideInterval = setInterval(autoSlide, 5000);
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const nama = document.getElementById('nama').value;
+            const email = document.getElementById('email').value;
+            const telepon = document.getElementById('telepon').value;
+            const pesan = document.getElementById('pesan').value;
+            
+            // Simple validation
+            if (nama && email && telepon && pesan) {
+                alert('Terima kasih! Pesan Anda telah terkirim. Kami akan segera menghubungi Anda.');
+                this.reset();
+            } else {
+                alert('Mohon lengkapi semua field yang diperlukan.');
+            }
+        });
+
+        // Statistics counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-item h3');
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent);
+                const increment = target / 100;
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target + (counter.textContent.includes('+') ? '+' : '') + (counter.textContent.includes('%') ? '%' : '');
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current) + (counter.textContent.includes('+') ? '+' : '') + (counter.textContent.includes('%') ? '%' : '');
+                    }
+                }, 20);
+            });
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+    </script>
+</body>
+</html>
